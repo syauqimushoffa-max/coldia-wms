@@ -1,0 +1,55 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1783497563828,
+      "tag": "0000_fix_legacy_user_constraints",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1783497563829,
+      "tag": "0001_add_corridor_config_to_chambers",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1783497563830,
+      "tag": "0002_create_locations_and_chambers",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795576296438,
+      "tag": "0003_add_is_active_to_chambers",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796012816958,
+      "tag": "0004_add-font-color",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796012816959,
+      "tag": "0005_theme_preferences",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796034126374,
+      "tag": "0006_sweet_romulus",
+      "breakpoints": true
+    }
+  ]
+}

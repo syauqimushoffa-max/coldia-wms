@@ -1,0 +1,27 @@
+/* Add to globals.css or use as a separate file imported by globals.css */
+/* form-input utility class for all inputs in the app */
+
+.form-input {
+  background: var(--cform);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 8px 11px;
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  font-family: 'Fraunces', ui-serif, Georgia, 'Times New Roman', serif;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / 0.15);
+}
+
+.form-input::placeholder {
+  color: var(--dim);
+}
+
+select.form-input option {
+  background: #071220;
+}

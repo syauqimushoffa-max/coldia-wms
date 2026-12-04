@@ -1,0 +1,597 @@
+/* ── Using global theme variables from globals.css ── */
+.poster-root {
+  font-family: inherit;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ── Grid texture background ── */
+.poster-root::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(var(--accent), rgba(116, 211, 244, 0.02)),
+    linear-gradient(90deg, var(--accent), rgba(116, 211, 244, 0.02));
+  background-size: 40px 40px;
+  opacity: 0.04;
+  pointer-events: none;
+}
+
+/* ── Scanline overlay ── */
+.poster-scan {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.03;
+}
+.poster-scan::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--accent);
+  animation: poster-scanline 6s linear infinite;
+}
+
+/* ── Poster container ── */
+.poster-wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 0 60px;
+}
+
+/* ══════════════════════════════ HERO ══════════════════════════════ */
+.poster-hero {
+  position: relative;
+  padding: 64px 48px 48px;
+  overflow: hidden;
+  border-bottom: 2px solid var(--accent);
+  animation: poster-fadeUp 0.6s ease both;
+}
+.poster-hero::after {
+  content: "";
+  position: absolute;
+  top: -60px;
+  right: -80px;
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent), transparent 70%);
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.poster-hero-eyebrow {
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.poster-hero-eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 32px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.poster-hero h1 {
+  font-family: inherit;
+  font-size: clamp(52px, 9vw, 92px);
+  line-height: 0.92;
+  letter-spacing: 2px;
+  color: var(--text);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.poster-hero h1 span {
+  color: var(--accent);
+  display: block;
+}
+
+.poster-hero-sub {
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--text);
+  max-width: 480px;
+  margin-top: 20px;
+  opacity: 0.8;
+}
+
+.poster-stat-row {
+  display: flex;
+  gap: 32px;
+  margin-top: 40px;
+  flex-wrap: wrap;
+}
+.poster-stat-chip {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.poster-stat-num {
+  font-family: inherit;
+  font-size: 38px;
+  color: var(--accent3);
+  line-height: 1;
+}
+.poster-stat-label {
+  font-family: inherit;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+/* ══════════════════════════════ SECTION HEADING ══════════════════════════════ */
+.poster-section-heading {
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 6px;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 32px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.poster-section-heading::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, var(--border), transparent);
+}
+
+/* ══════════════════════════════ WHY SECTION ══════════════════════════════ */
+.poster-why-section {
+  padding: 56px 48px 48px;
+  border-bottom: 1px solid var(--border);
+  animation: poster-fadeUp 0.6s ease 0.1s both;
+}
+
+.poster-why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+
+.poster-why-card {
+  background: var(--panel);
+  padding: 28px 24px;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.2s;
+}
+.poster-why-card:first-child {
+  border-radius: 4px 0 0 4px;
+}
+.poster-why-card:last-child {
+  border-radius: 0 4px 4px 0;
+}
+.poster-why-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: var(--card-accent, var(--accent));
+}
+.poster-why-card:hover {
+  background: var(--panel2);
+}
+
+.poster-why-icon {
+  font-size: 28px;
+  margin-bottom: 14px;
+  display: block;
+}
+.poster-why-title {
+  font-family: inherit;
+  font-size: 22px;
+  letter-spacing: 1px;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.poster-why-desc {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  opacity: 0.8;
+}
+
+/* ══════════════════════════════ ZONE MAP ══════════════════════════════ */
+.poster-zone-section {
+  padding: 56px 48px 0;
+  animation: poster-fadeUp 0.6s ease 0.2s both;
+}
+
+.poster-zone-map-wrap {
+  position: relative;
+  margin-top: 32px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.poster-zone-map-sublabel {
+  font-family: inherit;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  padding: 10px 16px 6px;
+}
+
+.poster-zone-wall-label {
+  text-align: center;
+  font-family: inherit;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--text-muted);
+  padding: 4px;
+  text-transform: uppercase;
+  border-top: 1px solid var(--border);
+}
+
+.poster-zone-row {
+  display: flex;
+  height: 120px;
+}
+
+.poster-zone-block {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 16px 18px;
+  position: relative;
+  transition: filter 0.2s;
+  cursor: default;
+}
+.poster-zone-block:hover {
+  filter: brightness(1.15);
+}
+
+.poster-zone-tag {
+  font-family: inherit;
+  font-size: 32px;
+  line-height: 1;
+  color: var(--text);
+}
+.poster-zone-pct {
+  font-family: inherit;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.poster-zone-name {
+  font-family: inherit;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  margin-top: 6px;
+  text-transform: uppercase;
+}
+
+.poster-zone-aisle {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: var(--bg);
+  border-top: 1px dashed var(--border);
+  border-bottom: 1px dashed var(--border);
+}
+.poster-zone-aisle-label {
+  flex: 1;
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+.poster-zone-aisle-tag {
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: 9px;
+  color: var(--accent);
+  opacity: 0.5;
+}
+
+.poster-zone-door {
+  width: 100%;
+  background: var(--panel);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px;
+  border-top: 2px solid var(--accent);
+}
+.poster-zone-door span {
+  font-family: inherit;
+  letter-spacing: 4px;
+  color: var(--accent);
+  font-size: 14px;
+}
+
+.poster-zone-legend {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  margin-top: 2px;
+}
+.poster-zone-legend-item {
+  padding: 14px 16px;
+}
+.poster-zone-legend-title {
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+.poster-zone-legend-desc {
+  font-size: 11px;
+  margin-top: 4px;
+  line-height: 1.5;
+}
+
+/* ══════════════════════════════ STEPS ══════════════════════════════ */
+.poster-steps-section {
+  padding: 56px 48px;
+  border-top: 1px solid var(--border);
+  animation: poster-fadeUp 0.6s ease 0.3s both;
+}
+
+.poster-steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 32px;
+  position: relative;
+}
+.poster-steps-list::before {
+  content: "";
+  position: absolute;
+  left: 22px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--accent), transparent);
+}
+
+.poster-step-item {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 24px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: start;
+}
+.poster-step-item:last-child {
+  border-bottom: none;
+}
+
+.poster-step-num {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--panel);
+  border: 1.5px solid var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  font-size: 18px;
+  color: var(--accent);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+  animation: poster-pulse-border 3s ease-in-out infinite;
+}
+
+.poster-step-title {
+  font-family: inherit;
+  font-size: 22px;
+  letter-spacing: 1px;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.poster-step-desc {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--text-muted);
+  opacity: 0.8;
+}
+.poster-step-tag {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 3px 10px;
+  border-radius: 2px;
+  font-family: inherit;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* ══════════════════════════════ RULES ══════════════════════════════ */
+.poster-rules-section {
+  padding: 0 48px 56px;
+  animation: poster-fadeUp 0.6s ease 0.4s both;
+}
+
+.poster-rules-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+  margin-top: 32px;
+}
+
+.poster-rule-card {
+  background: var(--panel);
+  padding: 24px 22px;
+  border-radius: 3px;
+  position: relative;
+}
+.poster-rule-card[data-num]::after {
+  content: attr(data-num);
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  font-family: inherit;
+  font-size: 48px;
+  color: var(--accent);
+  opacity: 0.07;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.poster-rule-emoji {
+  font-size: 20px;
+  margin-bottom: 10px;
+  display: block;
+}
+.poster-rule-title {
+  font-family: inherit;
+  font-size: 19px;
+  letter-spacing: 1px;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.poster-rule-text {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  opacity: 0.8;
+}
+
+/* Rule 01 — Ibadah: full-width special card */
+.poster-rule-card--ibadah {
+  grid-column: 1 / -1;
+  border-left: 3px solid var(--accent3);
+  background: linear-gradient(135deg, var(--panel) 0%, var(--panel2) 100%);
+}
+.poster-rule-card--ibadah .poster-rule-title {
+  color: var(--accent3);
+  font-size: 24px;
+}
+.poster-rule-card--ibadah .poster-rule-text {
+  opacity: 0.9;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--text);
+}
+.poster-rule-hadith {
+  display: block;
+  margin-top: 12px;
+  color: var(--accent3);
+  font-style: italic;
+  font-size: 12px;
+}
+
+/* ══════════════════════════════ FOOTER ══════════════════════════════ */
+.poster-bottom-strip {
+  margin: 0 48px;
+  border-top: 2px solid var(--accent);
+  padding-top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.poster-bottom-brand {
+  font-family: inherit;
+  font-size: 22px;
+  letter-spacing: 4px;
+  color: var(--accent);
+}
+.poster-bottom-meta {
+  font-family: inherit;
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+}
+.poster-bottom-note {
+  font-family: inherit;
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+}
+
+/* ══════════════════════════════ ANIMATIONS ══════════════════════════════ */
+@keyframes poster-fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes poster-scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+@keyframes poster-pulse-border {
+  0%,
+  100% {
+    border-color: var(--accent);
+  }
+  50% {
+    border-color: var(--accent);
+    opacity: 0.5;
+  }
+}
+
+/* ══════════════════════════════ RESPONSIVE ══════════════════════════════ */
+@media (max-width: 640px) {
+  .poster-hero,
+  .poster-why-section,
+  .poster-zone-section,
+  .poster-steps-section,
+  .poster-rules-section,
+  .poster-bottom-strip {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .poster-rules-grid {
+    grid-template-columns: 1fr;
+  }
+  .poster-why-grid {
+    grid-template-columns: 1fr;
+  }
+  .poster-hero h1 {
+    font-size: 48px;
+  }
+  .poster-zone-row {
+    height: auto;
+    flex-wrap: wrap;
+  }
+  .poster-zone-block {
+    min-width: 50%;
+  }
+  .poster-zone-legend {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

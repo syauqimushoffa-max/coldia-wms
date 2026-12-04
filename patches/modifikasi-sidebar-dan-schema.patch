@@ -1,0 +1,72 @@
+--- a/src/app/(dashboard)/layout.tsx
++++ b/src/app/(dashboard)/layout.tsx
+@@ -11,6 +11,7 @@
+ import PwaInstallButton from '@/components/PwaInstallButton';
+ import type { LucideIcon } from 'lucide-react';
+ import {
++  CalendarCheck,
+   CalendarDays,
+   BarChart3,
+   Calculator,
+@@ -69,6 +70,7 @@
+   { href: '/report', icon: FileBarChart, label: 'Semua Laporan' },
+   // Audit
+   { href: '/audit', icon: ClipboardCheck, label: 'AR Risk Score' },
++  { href: '/jadwal-audit', icon: CalendarCheck, label: 'Jadwal Audit' },
+   { href: '/pph-insentif', icon: Calculator, label: 'PPh 21 Insentif' },
+   // Email
+   { href: '/kirim-laporan/baru', label: 'Buat Email Baru', icon: MailPlus },
+@@ -113,7 +115,7 @@
+   },
+   {
+     label: 'Audit',
+-    hrefs: ['/audit'],
++    hrefs: ['/audit', '/jadwal-audit'],
+   },
+   {
+     label: 'Other',
+@@ -351,6 +353,7 @@
+       if (item.href === '/users' && !canAccess('admin')) return false;
+       if (item.href.startsWith('/kirim-laporan') && !canAccess('admin')) return false;
+       if (item.href === '/audit' && !canAccess('audit')) return false;
++      if (item.href === '/jadwal-audit' && !canAccess('audit')) return false;
+       if (item.href === '/pph-insentif' && !canAccess('admin')) return false;
+       return true;
+     });
+--- a/src/lib/db/schema.ts
++++ b/src/lib/db/schema.ts
+@@ -396,3 +396,34 @@
+   createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+   updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
+ });
++
++// Jadwal audit internal per lokasi/cabang. Satu baris = satu kunjungan audit.
++// Kolom plan_* diisi saat penjadwalan, actual_* saat realisasi, dan kolom
++// result_* saat hasil audit dilaporkan. Tanggal disimpan sebagai date murni
++// (string YYYY-MM-DD) supaya tidak bergeser karena zona waktu.
++// status: terjadwal | selesai | batal. Status "berjalan" dan "terlambat"
++// tidak disimpan, dihitung di UI dari tanggal.
++// result_category: sesuai | temuan_minor | temuan_mayor | kritis
++export const auditSchedules = pgTable('audit_schedules', {
++  id: uuid('id').defaultRandom().primaryKey(),
++  location: text('location').notNull(),
++  plannedStart: date('planned_start', { mode: 'string' }).notNull(),
++  plannedEnd: date('planned_end', { mode: 'string' }).notNull(),
++  auditor: text('auditor'),
++  notes: text('notes'),
++  status: text('status').default('terjadwal').notNull(),
++  actualStart: date('actual_start', { mode: 'string' }),
++  actualEnd: date('actual_end', { mode: 'string' }),
++  actualAuditor: text('actual_auditor'),
++  realizationNotes: text('realization_notes'),
++  resultCategory: text('result_category'),
++  findingsCount: integer('findings_count'),
++  resultSummary: text('result_summary'),
++  followUp: text('follow_up'),
++  followUpDue: date('follow_up_due', { mode: 'string' }),
++  resultUpdatedAt: timestamp('result_updated_at', { withTimezone: true }),
++  createdBy: uuid('created_by').references(() => users.id, { onDelete: 'set null' }),
++  updatedBy: uuid('updated_by').references(() => users.id, { onDelete: 'set null' }),
++  createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
++  updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
++});
